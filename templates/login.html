@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Вход — Цветочный маркетплейс{% endblock %}
+{% block content %}
+<div style="max-width: 440px; margin: 3rem auto;">
+    <div class="card">
+        <div style="text-align:center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem;">🔑</div>
+            <h1 style="font-size: 1.6rem; color: #c2185b; margin-top: 0.5rem;">Добро пожаловать!</h1>
+            <p style="color: #7b4f62; font-size: 0.9rem; margin-top: 0.3rem;">Войдите в свой аккаунт</p>
+        </div>
+
+        {% if error %}
+        <div class="alert-error">⚠️ {{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" placeholder="Ваш пароль" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content: center; margin-top: 0.5rem;">
+                Войти →
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top: 1rem; font-size: 0.9rem; color: #7b4f62;">
+            Нет аккаунта? <a href="/signup" style="color: #e91e8c; font-weight: 600;">Зарегистрироваться</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

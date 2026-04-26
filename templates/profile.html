@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Профиль — Цветочный маркетплейс{% endblock %}
+{% block content %}
+<h1 class="page-title">👤 Мой профиль</h1>
+
+<div style="max-width: 600px;">
+    <div class="card">
+        <div style="display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.2rem;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #e91e8c, #f06292); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; font-weight: 700; flex-shrink: 0;">
+                {{ user.full_name[0] | upper }}
+            </div>
+            <div>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #3d2b1f;">{{ user.full_name }}</div>
+                <div style="color: #7b4f62; font-size: 0.9rem;">ID #{{ user.id }}</div>
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ user.email }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Имя и Фамилия</div>
+                <div class="info-value">{{ user.full_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Пароль</div>
+                <div class="info-value">••••••••</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Статус</div>
+                <div class="info-value" style="color: #2e7d32;">✅ Активен</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/purchased" class="btn btn-secondary">🛍️ Мои покупки</a>
+            <a href="/flowers" class="btn btn-primary">🌸 Каталог цветов</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

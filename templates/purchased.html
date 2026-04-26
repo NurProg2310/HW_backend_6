@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Мои покупки — Цветочный маркетплейс{% endblock %}
+{% block content %}
+<h1 class="page-title">🛍️ Мои покупки</h1>
+
+{% if flowers %}
+<div class="card">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <p style="color: #7b4f62; font-size: 0.9rem;">Все ваши приобретённые цветы</p>
+        <div style="background: linear-gradient(135deg, #e91e8c, #f06292); color: white; padding: 0.4rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.95rem;">
+            Потрачено: {{ total | int }} ₸
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Стоимость</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for flower in flowers %}
+            <tr>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🌸</span>
+                        <strong>{{ flower.name }}</strong>
+                    </div>
+                </td>
+                <td style="color: #e91e8c; font-weight: 700;">{{ flower.price | int }} ₸</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td style="text-align: right;">Итого:</td>
+                <td>{{ total | int }} ₸</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 1.5rem;">
+        <a href="/flowers" class="btn btn-primary">🌸 Купить ещё</a>
+    </div>
+</div>
+
+{% else %}
+<div class="card empty-state">
+    <div class="icon">🌱</div>
+    <p style="margin-bottom: 1rem;">Вы ещё ничего не купили</p>
+    <a href="/flowers" class="btn btn-primary">🌸 Перейти в каталог</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Цветы — Цветочный маркетплейс{% endblock %}
+{% block content %}
+<h1 class="page-title">🌸 Каталог цветов</h1>
+
+<div class="two-col">
+    <!-- Add flower form -->
+    <div class="card" style="position: sticky; top: 80px;">
+        <h2 style="font-size: 1.1rem; font-weight: 700; color: #c2185b; margin-bottom: 1rem;">➕ Добавить цветок</h2>
+        <form method="post" action="/flowers">
+            <div class="form-group">
+                <label for="name">Название</label>
+                <input type="text" id="name" name="name" placeholder="Например: Роза" required>
+            </div>
+            <div class="form-group">
+                <label for="count">Количество</label>
+                <input type="number" id="count" name="count" placeholder="50" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Стоимость (₸)</label>
+                <input type="number" id="price" name="price" placeholder="250" min="0" step="0.01" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                Добавить цветок 🌷
+            </button>
+        </form>
+    </div>
+
+    <!-- Flowers list -->
+    <div>
+        {% if flowers %}
+        <div class="flowers-grid">
+            {% for flower in flowers %}
+            {% set emojis = ['🌹', '🌷', '🌸', '🌼', '🌻', '💐', '🌺', '🏵️'] %}
+            <div class="flower-card">
+                <div class="flower-emoji">{{ emojis[loop.index0 % emojis|length] }}</div>
+                <div class="flower-name">{{ flower.name }}</div>
+                <div class="flower-meta">
+                    <span>В наличии: {{ flower.count }} шт.</span>
+                    <span>ID: {{ flower.id }}</span>
+                </div>
+                <div class="flower-price">{{ flower.price | int }} ₸</div>
+
+                {% if flower.id in cart_ids %}
+                <div class="in-cart-badge">✓ В корзине</div>
+                {% else %}
+                <form method="post" action="/cart/items">
+                    <input type="hidden" name="flower_id" value="{{ flower.id }}">
+                    <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: 0.85rem;">
+                        🛒 В корзину
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card empty-state">
+            <div class="icon">🌱</div>
+            <p>Цветов пока нет. Добавьте первый!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
